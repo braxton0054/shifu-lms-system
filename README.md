@@ -1,36 +1,59 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+#Modern LMS Platform
+A Fully featured Learning ManagementSystem (LMS)BUILT WITH  ***nEXT.JS 16**,**tYPEsCRIPT**,**trailwindCsS*8,*8pRISMA ORM88, 8*rEACT hook Form*8,**Zod**, and88Better-for secure authentication & authorization.
 
-## Getting Started
+This  LMS Provides a comlete Learning experience including user roles,course management,lessons ,progress tracking, analytics,and amodern high-performanceUI.
 
-First, run the development server:
+...
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+### fEATURE
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### Authentication& Authozation
+-Secure auth powered by **Better-Auth**
+-Role-based access (Admin,Instructor,Student)
+-Protected routes/server action
+-Jwt -based session strategy
+-Password hashing & session rotation
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### core LMS features
+-Course creation&management
+-lesson,modules,attachment
+-Student enrollment system
+-Video Lesson with Progress tracking
+-Quizzes & assessments
+-Certificates generation
+-Discussion & Q&A
+-Dashboard for student and instructors
+-Bookmarking,wishlist and history
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Developer Experience
+-100%**TypeScript**
+-validation with **Zod**
+-Form handling via**React Hook Form**
+-Database with **Prisma ORM**
+-Modern ui using **TailwindCSS+ shadCN UI**
+-Files upload (local or cloud integration)
+-clean,scalable folder structure 
+-API routes +server Actions
+-Error handling & loading states
+-SEO Optimized
 
-## Learn More
+...
 
-To learn more about Next.js, take a look at the following resources:
+## Tech Stack
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+|Layer|Technology|
+|......|.........|
+|Fronted|Next. 16,TypeScript,TailwindCSS,ShadCN UI|
+|Forms|React Hook Form,Zod|
+|Backend|Next.js serverAction/API Routes|
+|Database| POSTGRE SQL +PRISMA ORM|
+|deployment/Railway /Render|
+|Authentication|Better-Auth|
+|other|ESint.prettier,SWR/react query (optional)|
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+##installagtion & setup
+1 clone the repo:
+'''txt
 
-## Deploy on Vercel
+-
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
