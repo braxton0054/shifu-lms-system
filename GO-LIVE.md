@@ -22,7 +22,10 @@ RESEND_FROM_EMAIL="ShifuLMS <onboarding@resend.dev>"
 - GitHub OAuth App (GitHub → Settings → Developer settings → OAuth Apps → New):
   - Homepage URL: `http://localhost:3000`
   - Callback URL: `http://localhost:3000/api/auth/callback/github`
-- Resend: with the free test sender, emails only go to the address you signed up with.
+- Resend: the current account has **no verified domain**, so `onboarding@resend.dev`
+  only delivers to Resend test addresses (e.g. `delivered@resend.dev`) or the account
+  owner's address. Verify a domain at <https://resend.com/domains> and set
+  `RESEND_FROM_EMAIL="ShifuLMS <no-reply@your-domain.com>"` before real users sign up.
 - Never commit `.env` (`.gitignore` already blocks it).
 
 ## 2. Install and run
@@ -82,3 +85,20 @@ These files were typed with errors (or with versions that no longer match Next 1
 - `schemas/signInSchema.ts` / `signUpSchema.ts` — exported `SignInType` / `SignUpType` (the forms import these).
 
 `npx tsc --noEmit` and `npm run build` both pass.
+
+## 6. Email verification status
+
+Tested end-to-end on 2026-12-04:
+
+- Signup creates an unverified user and triggers the Resend email.
+- Clicking the emailed link marks the user verified, signs them in, and redirects to
+  `/email-verified`.
+- `/dashboard` loads after verification.
+- Unverified users are redirected from `/dashboard` to `/verify-email`.
+- The “Resend Verification Email” button sends another working link.
+- Sign-in works after verification.
+
+In development, if Resend rejects the recipient (for example a normal Gmail address
+while no domain is verified), `lib/auth.ts` prints the verification URL to the terminal
+instead of hiding the failure. In production it throws so the misconfiguration is
+visible in the logs.

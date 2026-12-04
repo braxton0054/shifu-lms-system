@@ -21,7 +21,7 @@ async function EmailVerifiedPage() {
           account.
         </p>
         <Link
-          href="/"
+          href="/dashboard"
           className={buttonVariants({
             variant: "default",
             className: "self-center w-fit",

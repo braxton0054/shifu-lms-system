@@ -10,7 +10,7 @@ export default async function VerifyEmailPage() {
   const user = session?.user;
   // if (!user) unauthorized();
   if (!user) redirect("/sign-in");
-  if (user.emailVerified) redirect("/");
+  if (user.emailVerified) redirect("/dashboard");
 
   return (
     <div className="w-full min-h-screen">

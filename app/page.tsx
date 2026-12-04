@@ -25,7 +25,7 @@ export default function HomePage() {
               Explore Courses
             </Link>
             <Link
-              href="/signin"
+              href="/sign-in"
               className={buttonVariants({ size: "lg", variant: "outline" })}
             >
               Sign in
@@ -38,7 +38,7 @@ export default function HomePage() {
         {featuresList.map((feature, index) => (
           <Card key={index} className="hover:shadow-lg transition-shadow">
             <CardHeader>
-              <div className="text-4xl mb-4">{feature.icon}</div>
+              <feature.icon className="mb-4 size-10 text-primary" aria-hidden="true" />
               <CardTitle>{feature.title}</CardTitle>
             </CardHeader>
             <CardContent>

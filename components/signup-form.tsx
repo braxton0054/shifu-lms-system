@@ -69,7 +69,7 @@ export function SignUpForm({
     startSocialTransition(async () => {
       await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Signed in with GitHub successfully...");

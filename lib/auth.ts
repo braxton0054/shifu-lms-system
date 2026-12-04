@@ -22,11 +22,22 @@ export const auth = betterAuth({
     sendOnSignUp: true,
     autoSignInAfterVerification: true,
     sendVerificationEmail: async ({ user, url }) => {
-      await sendEmail({
-        to: user.email,
-        subject: "Verify your email address",
-        text: `Please verify your email address by clicking the following link: ${url}`,
-      });
+      try {
+        await sendEmail({
+          to: user.email,
+          subject: "Verify your email address",
+          text: `Please verify your email address by clicking the following link: ${url}`,
+        });
+      } catch (error) {
+        if (process.env.NODE_ENV === "production") {
+          throw error;
+        }
+
+        console.warn(
+          `[auth] Could not send a verification email to ${user.email}. ` +
+            `Open this link to verify the account instead:\n${url}`,
+        );
+      }
     },
   },
 });

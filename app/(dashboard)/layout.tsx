@@ -6,6 +6,8 @@ import { Separator } from "@/components/ui/separator";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Appsidebar } from "@/components/dashboard/app-sidebar";
 
+export const instant = false;
+
 export default async function DashboardLayout({ children }: { children: ReactNode }) {
   const session = await getServerSession();
 

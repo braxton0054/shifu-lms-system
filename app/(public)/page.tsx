@@ -22,7 +22,7 @@ function HomePage() {
               Explore Courses
             </Link>
             <Link
-              href="/login"
+              href="/sign-in"
               className={buttonVariants({ size: "lg", variant: "outline" })}
             >
               Sign in
@@ -34,7 +34,7 @@ function HomePage() {
         {featuresList.map((feature, idx) => (
           <Card key={idx} className="hover:shadow-lg transition-shadow">
             <CardHeader>
-              <div className="text-4xl mb-4">{feature.icon}</div>
+              <feature.icon className="mb-4 size-10 text-primary" aria-hidden="true" />
               <CardTitle>{feature.title}</CardTitle>
             </CardHeader>
             <CardContent>

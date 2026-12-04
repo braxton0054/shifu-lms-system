@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { GithubIcon, Loader2 } from "lucide-react";
 import { useForm, Controller } from "react-hook-form";
 import { useTransition } from "react";
+import { useRouter } from "next/navigation";
 import { authClient } from "@/lib/auth-client";
 import { toast } from "sonner";
 import { signInSchema, SignInType } from "@/schemas/signInSchema";
@@ -25,6 +26,7 @@ import {
 } from "@/components/ui/field";
 
 function SignInForm() {
+  const router = useRouter();
   const [isSocialPending, startSocialTransition] = useTransition();
   const [isEmailPending, startEmailTransition] = useTransition();
   const isSigningIn = isSocialPending || isEmailPending;
@@ -41,7 +43,7 @@ function SignInForm() {
     startSocialTransition(async () => {
       await authClient.signIn.social({
         provider: "github",
-        callbackURL: "/",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Signed In with Github successfully...");
@@ -59,10 +61,12 @@ function SignInForm() {
       await authClient.signIn.email({
         email,
         password,
-        callbackURL: "/",
+        callbackURL: "/dashboard",
         fetchOptions: {
           onSuccess: () => {
             toast.success("Signed In successfully...");
+            router.push("/dashboard");
+            router.refresh();
           },
           onError: (err) => {
             toast.error(err.error.message);

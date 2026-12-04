@@ -1,23 +1,7 @@
 import { GalleryVerticalEnd } from "lucide-react";
-import { toast } from "sonner";
 import { SignUpForm } from "@/components/signup-form";
-import { authClient } from "@/lib/auth-client";
 
 export default function SignupPage() {
-  const signinWithGithub = async () => {
-    await authClient.signIn.social({
-      provider: "github",
-      callbackURL: "/",
-      fetchOptions: {
-        onSuccess: () => {
-          toast.success("Signed in with GitHub");
-        },
-        onError: (err) => {
-          toast.error(err.error.message);
-        },
-      },
-    });
-  };
   return (
     <div className="bg-muted flex min-h-svh flex-col items-center justify-center gap-6 p-6 md:p-10">
       <div className="flex w-full max-w-sm flex-col gap-6">
